@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thông Báo Code Blox Fruits</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #1e88e5;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    main {
+      padding: 20px;
+      max-width: 700px;
+      margin: auto;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .code-card {
+      background: #1e1e1e;
+      border-radius: 8px;
+      padding: 15px;
+      margin: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    }
+    .code {
+      font-weight: bold;
+      color: #ff5252;
+      font-size: 18px;
+    }
+    .reward {
+      font-size: 14px;
+      color: #ccc;
+    }
+    button {
+      background: #4caf50;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #43a047;
+    }
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      padding: 15px;
+      background: #1e1e1e;
+      color: #aaa;
+    }
+    .form-section {
+      margin: 20px 0;
+      padding: 15px;
+      background: #1e1e1e;
+      border-radius: 8px;
+    }
+    input {
+      padding: 8px;
+      border: none;
+      border-radius: 6px;
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>🔔 Thông Báo Code Blox Fruits</header>
+
+  <main>
+    <h2>Danh sách code mới nhất</h2>
+    <div id="codes"></div>
+
+    <div class="form-section">
+      <h3>➕ Thêm Code Mới</h3>
+      <input type="text" id="newCode" placeholder="Nhập code...">
+      <input type="text" id="newReward" placeholder="Phần thưởng...">
+      <button onclick="addCode()">Thêm</button>
+    </div>
+  </main>
+
+  <footer>© 2025 Blox Fruits Codes</footer>
+
+  <script>
+    let codes = JSON.parse(localStorage.getItem("codes")) || [
+      { code: "DRAGON2025", reward: "2x EXP trong 30 phút" },
+      { code: "KINGLEGEND", reward: "1,000,000 Beli" },
+      { code: "NEWYEAR2025", reward: "Stat Reset miễn phí" }
+    ];
+
+    function renderCodes() {
+      let container = document.getElementById("codes");
+      container.innerHTML = "";
+      codes.forEach((c, i) => {
+        let card = document.createElement("div");
+        card.className = "code-card";
+        card.innerHTML = \`
+          <div>
+            <div class="code">\${c.code}</div>
+            <div class="reward">\${c.reward}</div>
+          </div>
+          <button onclick="copyCode('\${c.code}')">Copy</button>
+        \`;
+        container.appendChild(card);
+      });
+    }
+
+    function copyCode(code) {
+      navigator.clipboard.writeText(code).then(() => {
+        alert("Đã copy code: " + code);
+      });
+    }
+
+    function addCode() {
+      let code = document.getElementById("newCode").value.trim();
+      let reward = document.getElementById("newReward").value.trim();
+      if (code && reward) {
+        codes.push({ code, reward });
+        localStorage.setItem("codes", JSON.stringify(codes));
+        renderCodes();
+        document.getElementById("newCode").value = "";
+        document.getElementById("newReward").value = "";
+      } else {
+        alert("Vui lòng nhập đủ Code và Phần thưởng!");
+      }
+    }
+
+    renderCodes();
+  </script>
+</body>
+</html>
